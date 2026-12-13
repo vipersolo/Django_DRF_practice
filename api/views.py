@@ -34,5 +34,17 @@ def students_view(request):
         return Response(serializer.errors, status = status.HTTP_400_BAD_REQUEST)
     
 
+
+@api_view(['GET'])
+def student_detail_view(request, pk=None):
+    if  request.method == 'GET':
+        try:
+            student = Student.objects.get(pk=pk)
+        except Student.DoesNotExist:
+            return Response(status = status.HTTP_400_BAD_REQUEST)
+
+        serializer = StudentSerializer(student)
+
+        return Response(serializer.data, status=status.HTTP_200_OK)
         
     
