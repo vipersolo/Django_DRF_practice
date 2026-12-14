@@ -35,7 +35,7 @@ def students_view(request):
     
 
 
-@api_view(['GET'])
+@api_view(['GET','PUT','DELETE'])
 def student_detail_view(request, pk=None):
     if  request.method == 'GET':
         try:
@@ -46,5 +46,31 @@ def student_detail_view(request, pk=None):
         serializer = StudentSerializer(student)
 
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+    elif request.method == 'PUT':
+        try:
+            student = Student.objects.get(pk=pk)
+        except Student.DoesNotExist:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+
+        serializer = StudentSerializer(instance=student,data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status = status.HTTP_200_OK)
+        
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    elif request.method == 'DELETE':
+        try:
+            student = Student.objects.get(pk=pk)
+        except Student.DoesNotExist:
+            return Response(status=status.HTTP_400_BAD_REQUEST)
+        student.delete()
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+    
+
         
     
