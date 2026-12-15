@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from django.http import JsonResponse
 from students.models import Student
 from .serializers import StudentSerializer,EmployeeSerializer
@@ -8,7 +8,7 @@ from rest_framework import status
 from rest_framework.views import APIView
 from employees.models import Employee
 from django.http import Http404
-from rest_framework import generics,mixins
+from rest_framework import generics,mixins,viewsets
 # Create your views here.
 
 # def students_view(request):
@@ -156,6 +156,8 @@ class EmployeeDetail(mixins.RetrieveModelMixin,mixins.UpdateModelMixin,mixins.De
         return self.destroy(request,pk)
 
 """
+
+"""
 #generics
 class Employees(generics.ListAPIView,generics.CreateAPIView):
     queryset = Employee.objects.all()
@@ -168,3 +170,41 @@ class EmployeeDetail(generics.RetrieveAPIView,generics.UpdateAPIView,generics.De
 
     lookup_field = 'pk'
 
+"""
+
+class EmployeeViewSet(viewsets.ViewSet):
+    def list(self,request):
+        queryset = Employee.objects.all()
+        serializer = EmployeeSerializer(queryset,many=True)
+        return Response(serializer.data,status=status.HTTP_200_OK)
+
+    def create(self,request):
+        serializer = EmployeeSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data,status=status.HTTP_200_OK)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+
+    def retrieve(self,request,pk=None):
+        employee = get_object_or_404(Employee,pk=pk)
+
+        serializer = EmployeeSerializer(employee)
+
+        return Response(serializer.data,status=status.HTTP_200_OK)
+
+    def update(self,request,pk=None):
+        employee = get_object_or_404(Employee,pk=pk)
+
+        serializer = EmployeeSerializer(instance=employee,data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data,status=status.HTTP_200_OK)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+
+
+    def delete(self,request,pk=None):
+        employee = get_object_or_404(Employee,pk=pk)
+        employee.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
