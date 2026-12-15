@@ -129,6 +129,8 @@ def student_detail_view(request, pk=None):
 #         return Response(status=status.HTTP_204_NO_CONTENT)
     
 
+#mixins with GenericAPIView
+"""
 class Employees(mixins.ListModelMixin,mixins.CreateModelMixin,generics.GenericAPIView):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
@@ -152,3 +154,17 @@ class EmployeeDetail(mixins.RetrieveModelMixin,mixins.UpdateModelMixin,mixins.De
 
     def delete(self,request,pk):
         return self.destroy(request,pk)
+
+"""
+#generics
+class Employees(generics.ListAPIView,generics.CreateAPIView):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+#or can use generics.RetrieveUpdateDestroyAPIView .
+class EmployeeDetail(generics.RetrieveAPIView,generics.UpdateAPIView,generics.DestroyAPIView,):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+
+    lookup_field = 'pk'
+
