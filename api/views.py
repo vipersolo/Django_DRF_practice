@@ -172,39 +172,42 @@ class EmployeeDetail(generics.RetrieveAPIView,generics.UpdateAPIView,generics.De
 
 """
 
-class EmployeeViewSet(viewsets.ViewSet):
-    def list(self,request):
-        queryset = Employee.objects.all()
-        serializer = EmployeeSerializer(queryset,many=True)
-        return Response(serializer.data,status=status.HTTP_200_OK)
+# class EmployeeViewSet(viewsets.ViewSet):
+#     def list(self,request):
+#         queryset = Employee.objects.all()
+#         serializer = EmployeeSerializer(queryset,many=True)
+#         return Response(serializer.data,status=status.HTTP_200_OK)
 
-    def create(self,request):
-        serializer = EmployeeSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data,status=status.HTTP_200_OK)
-        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+#     def create(self,request):
+#         serializer = EmployeeSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data,status=status.HTTP_200_OK)
+#         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
-    def retrieve(self,request,pk=None):
-        employee = get_object_or_404(Employee,pk=pk)
+#     def retrieve(self,request,pk=None):
+#         employee = get_object_or_404(Employee,pk=pk)
 
-        serializer = EmployeeSerializer(employee)
+#         serializer = EmployeeSerializer(employee)
 
-        return Response(serializer.data,status=status.HTTP_200_OK)
+#         return Response(serializer.data,status=status.HTTP_200_OK)
 
-    def update(self,request,pk=None):
-        employee = get_object_or_404(Employee,pk=pk)
+#     def update(self,request,pk=None):
+#         employee = get_object_or_404(Employee,pk=pk)
 
-        serializer = EmployeeSerializer(instance=employee,data=request.data)
+#         serializer = EmployeeSerializer(instance=employee,data=request.data)
 
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data,status=status.HTTP_200_OK)
-        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data,status=status.HTTP_200_OK)
+#         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
 
-    def delete(self,request,pk=None):
-        employee = get_object_or_404(Employee,pk=pk)
-        employee.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+#     def delete(self,request,pk=None):
+#         employee = get_object_or_404(Employee,pk=pk)
+#         employee.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)
     
+class EmployeeViewSet(viewsets.ModelViewSet):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
