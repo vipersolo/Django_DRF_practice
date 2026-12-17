@@ -5,6 +5,8 @@ from rest_framework.routers import DefaultRouter
 router = DefaultRouter()
 
 router.register(r'employee',views.EmployeeViewSet,basename='employee')
+router.register(r'blogs',views.BlogsViewSet,basename="blogs")
+router.register(r'comments',views.CommentsViewSet,basename="comments")
 
 urlpatterns =[
     path('students/',views.students_view),

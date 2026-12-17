@@ -9,6 +9,8 @@ from rest_framework.views import APIView
 from employees.models import Employee
 from django.http import Http404
 from rest_framework import generics,mixins,viewsets
+from blogs.models import Blogs,Comments
+from blogs.serializer import BlogsSerializer,CommentsSerializers
 # Create your views here.
 
 # def students_view(request):
@@ -211,3 +213,13 @@ class EmployeeDetail(generics.RetrieveAPIView,generics.UpdateAPIView,generics.De
 class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
+
+
+class BlogsViewSet(viewsets.ModelViewSet):
+    queryset = Blogs.objects.all()
+    serializer_class = BlogsSerializer
+
+class CommentsViewSet(viewsets.ModelViewSet):
+    queryset = Comments.objects.all()
+    serializer_class = CommentsSerializers
+
